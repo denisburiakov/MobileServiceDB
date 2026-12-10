@@ -16,4 +16,6 @@ public partial class Detail
     public string ProducerDet { get; set; } = null!;
 
     public virtual Device Device { get; set; } = null!;
+
+    public virtual ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
 }

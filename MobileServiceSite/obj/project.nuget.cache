@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "7ZFcXBJyMVg=",
+  "dgSpecHash": "BBB6tKIu8B4=",
   "success": true,
-  "projectFilePath": "/Users/dexpry/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
+  "projectFilePath": "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
   "expectedPackageFiles": [
     "/Users/dexpry/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/dexpry/.nuget/packages/microsoft.bcl.asyncinterfaces/7.0.0/microsoft.bcl.asyncinterfaces.7.0.0.nupkg.sha512",
@@ -45,7 +45,10 @@
     "/Users/dexpry/.nuget/packages/system.reflection.metadata/7.0.0/system.reflection.metadata.7.0.0.nupkg.sha512",
     "/Users/dexpry/.nuget/packages/system.runtime.compilerservices.unsafe/6.0.0/system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
     "/Users/dexpry/.nuget/packages/system.text.json/9.0.1/system.text.json.9.0.1.nupkg.sha512",
-    "/Users/dexpry/.nuget/packages/system.threading.channels/7.0.0/system.threading.channels.7.0.0.nupkg.sha512"
+    "/Users/dexpry/.nuget/packages/system.threading.channels/7.0.0/system.threading.channels.7.0.0.nupkg.sha512",
+    "/Users/dexpry/.nuget/packages/microsoft.netcore.app.ref/9.0.23/microsoft.netcore.app.ref.9.0.23.nupkg.sha512",
+    "/Users/dexpry/.nuget/packages/microsoft.aspnetcore.app.ref/9.0.23/microsoft.aspnetcore.app.ref.9.0.23.nupkg.sha512",
+    "/Users/dexpry/.nuget/packages/microsoft.netcore.app.host.osx-arm64/9.0.23/microsoft.netcore.app.host.osx-arm64.9.0.23.nupkg.sha512"
   ],
   "logs": []
 }

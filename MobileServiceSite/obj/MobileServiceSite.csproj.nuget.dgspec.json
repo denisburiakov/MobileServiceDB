@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/dexpry/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj": {}
+    "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj": {}
   },
   "projects": {
-    "/Users/dexpry/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj": {
+    "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/dexpry/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
+        "projectUniqueName": "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
         "projectName": "MobileServiceSite",
-        "projectPath": "/Users/dexpry/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
+        "projectPath": "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/MobileServiceSite.csproj",
         "packagesPath": "/Users/dexpry/.nuget/packages/",
-        "outputPath": "/Users/dexpry/MobileServiceDB/MobileServiceSite/obj/",
+        "outputPath": "/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/dexpry/.nuget/NuGet/NuGet.Config"
@@ -24,6 +24,7 @@
         },
         "frameworks": {
           "net9.0": {
+            "framework": "net9.0",
             "targetAlias": "net9.0",
             "projectReferences": {}
           }
@@ -38,10 +39,11 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net9.0": {
+          "framework": "net9.0",
           "targetAlias": "net9.0",
           "dependencies": {
             "Microsoft.EntityFrameworkCore": {
@@ -70,6 +72,20 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.23, 9.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[9.0.23, 9.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.23, 9.0.23]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -78,7 +94,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.318/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/Users/dexpry/Library/Application Support/dotnetup/dotnet/sdk/10.0.405/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

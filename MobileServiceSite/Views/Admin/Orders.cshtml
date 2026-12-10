@@ -2,6 +2,8 @@
 @{
     ViewData["Title"] = "Заявки и заказы";
     var newPayments = ViewBag.NewPayments as List<MobileServiceSite.Models.Order>;
+    var availableDetails = ViewBag.AvailableDetails as List<MobileServiceSite.Models.Detail>
+        ?? new List<MobileServiceSite.Models.Detail>();
 }
 
 <div class="client-info-container">
@@ -63,11 +65,22 @@
         </div>
     </div>
 
+    <p class="order-hint orders-flow-hint">
+        Порядок работы: сначала закажите детали для ремонта, затем укажите свою стоимость работы.
+        Итоговая цена заказа = сумма деталей + работа.
+    </p>
+
     <!-- Список заказов -->
     @if (Model != null && Model.Any())
     {
         @foreach (var order in Model)
         {
+            var parts = order.OrderDetails?.ToList() ?? new List<MobileServiceSite.Models.OrderDetail>();
+            var partsTotal = parts.Sum(p => p.TotalCost);
+            var deviceDetails = availableDetails
+                .Where(d => d.DeviceId == order.DeviceId)
+                .ToList();
+
             <div class="order-card admin-order-card">
                 <div class="order-head">
                     <h4>Заявка №@order.Id</h4>
@@ -84,16 +97,131 @@
                     <strong>Цена:</strong>
                     @(order.Price.HasValue ? order.Price + " BYN" : "не установлена")
                 </p>
+
+                @if (order.Price.HasValue)
+                {
+                    <div class="price-breakdown">
+                        <span>🔩 Детали: <strong>@partsTotal BYN</strong></span>
+                        <span>🛠 Работа: <strong>@order.WorkPriceValue BYN</strong></span>
+                        <span class="price-total">💰 Итого: <strong>@order.Price BYN</strong></span>
+                    </div>
+                }
+
                 <p class="order-date">Создан: @order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+
+                <div class="order-parts">
+                    <h5>🔩 Детали для ремонта</h5>
+
+                    @if (parts.Any())
+                    {
+                        <table class="parts-table">
+                            <thead>
+                                <tr>
+                                    <th>Деталь</th>
+                                    <th>Кол-во</th>
+                                    <th>Цена за шт.</th>
+                                    <th>Стоимость</th>
+                                    @if (order.Status == MobileServiceSite.Models.OrderStatus.Created)
+                                    {
+                                        <th></th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var part in parts)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>@part.TypeOfDetail</strong>
+                                            <span class="part-producer">@part.ProducerDet</span>
+                                        </td>
+                                        <td>@part.Quantity шт.</td>
+                                        <td>@part.CostOfDetail BYN</td>
+                                        <td><strong>@part.TotalCost BYN</strong></td>
+                                        @if (order.Status == MobileServiceSite.Models.OrderStatus.Created)
+                                        {
+                                            <td>
+                                                <form method="post" action="/Admin/RemoveOrderDetail" class="inline-form">
+                                                    <input type="hidden" name="id" value="@part.Id" />
+                                                    <button type="submit" class="mini-btn btn-remove">✕</button>
+                                                </form>
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="@(order.Status == MobileServiceSite.Models.OrderStatus.Created ? 4 : 3)">
+                                        Итого за детали
+                                    </td>
+                                    <td><strong>@partsTotal BYN</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    }
+                    else
+                    {
+                        <p class="order-note note-wait">Детали ещё не заказаны</p>
+                    }
+
+                    @if (order.Status == MobileServiceSite.Models.OrderStatus.Created)
+                    {
+                        @if (deviceDetails.Any())
+                        {
+                            <form method="post" action="/Admin/AddOrderDetail" class="part-form">
+                                <input type="hidden" name="order_id" value="@order.Id" />
+                                <select name="detail_id" required>
+                                    <option value="">Выберите деталь из каталога</option>
+                                    @foreach (var detail in deviceDetails)
+                                    {
+                                        <option value="@detail.Id" data-cost="@detail.CostOfDetail">
+                                            @detail.TypeOfDetail — @detail.ProducerDet (@detail.CostOfDetail BYN)
+                                        </option>
+                                    }
+                                </select>
+                                <input type="number" name="quantity" min="1" max="99" value="1" required
+                                       title="Количество" placeholder="Кол-во" />
+                                <input type="number" name="cost" min="1" step="1" required
+                                       placeholder="Цена за шт., BYN" />
+                                <button type="submit" class="mini-btn btn-price">🔩 Заказать деталь</button>
+                            </form>
+                            <p class="order-hint">
+                                Цена подставляется из каталога, но её можно изменить — в заказе сохранится фактическая цена.
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="order-hint">
+                                Для этого устройства (ID @order.DeviceId) в каталоге ещё нет деталей.
+                                <a href="/Register?registerName=Details&device_id=@order.DeviceId">Добавьте деталь</a>
+                                и вернитесь к заявке.
+                            </p>
+                        }
+                    }
+                </div>
 
                 @if (order.Status == MobileServiceSite.Models.OrderStatus.Created)
                 {
-                    <!-- Админ ставит цену -->
-                    <form method="post" action="/Admin/SetOrderPrice" class="price-form">
-                        <input type="hidden" name="order_id" value="@order.Id" />
-                        <input type="number" name="price" min="1" step="1" required placeholder="Цена, BYN" />
-                        <button type="submit" class="mini-btn btn-price">💰 Установить цену</button>
-                    </form>
+                    @if (parts.Any())
+                    {
+                        <!-- Цена доступна только после заказа деталей -->
+                        <form method="post" action="/Admin/SetOrderPrice" class="price-form"
+                              data-parts-total="@partsTotal">
+                            <input type="hidden" name="order_id" value="@order.Id" />
+                            <span class="price-calc">Детали: <strong>@partsTotal BYN</strong> + работа:</span>
+                            <input type="number" name="work_price" min="0" step="1" required
+                                   placeholder="Работа, BYN" />
+                            <span class="price-calc">= <strong class="total-price">@partsTotal BYN</strong></span>
+                            <button type="submit" class="mini-btn btn-price">💰 Установить цену</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="order-note note-wait">
+                            ⏳ Сначала закажите детали — только после этого можно установить цену
+                        </span>
+                    }
                 }
                 else if (order.Status == MobileServiceSite.Models.OrderStatus.AwaitingPayment)
                 {
@@ -127,3 +255,38 @@
         <p class="no-data">Заявок пока нет</p>
     }
 </div>
+
+<script>
+    (function () {
+        // Подставляем цену выбранной детали из каталога
+        document.querySelectorAll('.part-form').forEach(function (form) {
+            var select = form.querySelector('select[name="detail_id"]');
+            var cost = form.querySelector('input[name="cost"]');
+            if (!select || !cost) return;
+
+            select.addEventListener('change', function () {
+                var option = select.options[select.selectedIndex];
+                if (option && option.dataset.cost) {
+                    cost.value = option.dataset.cost;
+                }
+            });
+        });
+
+        // Считаем итоговую цену = детали + работа
+        document.querySelectorAll('.price-form').forEach(function (form) {
+            var work = form.querySelector('input[name="work_price"]');
+            var total = form.querySelector('.total-price');
+            var partsTotal = parseInt(form.dataset.partsTotal || '0', 10);
+            if (!work || !total) return;
+
+            function update() {
+                var value = parseInt(work.value || '0', 10);
+                if (isNaN(value) || value < 0) value = 0;
+                total.textContent = (partsTotal + value) + ' BYN';
+            }
+
+            work.addEventListener('input', update);
+            update();
+        });
+    })();
+</script>

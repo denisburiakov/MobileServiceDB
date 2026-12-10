@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MobileServiceSite.Models;
 
@@ -14,8 +15,11 @@ public partial class Order
     /// <summary>Описание работы, которую просит клиент</summary>
     public string Description { get; set; } = null!;
 
-    /// <summary>Цена заказа. null — админ ещё не установил цену</summary>
+    /// <summary>Итоговая цена заказа. null — админ ещё не установил цену</summary>
     public int? Price { get; set; }
+
+    /// <summary>Сколько админ берёт сверху за работу. null — цена ещё не установлена</summary>
+    public int? WorkPrice { get; set; }
 
     /// <summary>Статус заказа, см. OrderStatus</summary>
     public string Status { get; set; } = OrderStatus.Created;
@@ -31,6 +35,17 @@ public partial class Order
     public virtual Client Client { get; set; } = null!;
 
     public virtual Device Device { get; set; } = null!;
+
+    /// <summary>Детали, заказанные для этого заказа</summary>
+    public virtual ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+
+    /// <summary>Сумма всех заказанных деталей</summary>
+    [NotMapped]
+    public int PartsTotal => OrderDetails?.Sum(d => d.TotalCost) ?? 0;
+
+    /// <summary>Цена работы админа: итог минус детали</summary>
+    [NotMapped]
+    public int WorkPriceValue => WorkPrice ?? (Price.HasValue ? Price.Value - PartsTotal : 0);
 }
 
 /// <summary>

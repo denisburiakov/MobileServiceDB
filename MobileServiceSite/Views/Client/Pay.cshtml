@@ -1,6 +1,8 @@
 ﻿@model MobileServiceSite.Models.Order
 @{
     ViewData["Title"] = "Оплата заказа";
+    var parts = Model.OrderDetails?.ToList() ?? new List<MobileServiceSite.Models.OrderDetail>();
+    var partsTotal = parts.Sum(p => p.TotalCost);
 }
 
 <div class="client-info-container">
@@ -32,6 +34,43 @@
             </div>
         </div>
 
+        @if (parts.Any())
+        {
+            <div class="pay-parts">
+                <h3>🔩 Заказанные детали</h3>
+                <table class="parts-table">
+                    <thead>
+                        <tr>
+                            <th>Деталь</th>
+                            <th>Кол-во</th>
+                            <th>Цена за шт.</th>
+                            <th>Стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var part in parts)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@part.TypeOfDetail</strong>
+                                    <span class="part-producer">@part.ProducerDet</span>
+                                </td>
+                                <td>@part.Quantity шт.</td>
+                                <td>@part.CostOfDetail BYN</td>
+                                <td><strong>@part.TotalCost BYN</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <div class="price-breakdown">
+            <span>🔩 Детали: <strong>@partsTotal BYN</strong></span>
+            <span>🛠 Работа: <strong>@Model.WorkPriceValue BYN</strong></span>
+            <span class="price-total">💰 Итого: <strong>@Model.Price BYN</strong></span>
+        </div>
+
         <div class="pay-amount">
             К оплате: <strong>@Model.Price BYN</strong>
         </div>
@@ -43,6 +82,7 @@
         </form>
 
         <p class="order-hint">
+            В сумму входят заказанные детали и работа мастера.
             Демо-режим: реальные деньги не списываются. После подтверждения заказ получит статус
             «Оплачен», администратор увидит уведомление и сможет приступить к работе.
         </p>

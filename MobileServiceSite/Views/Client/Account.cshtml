@@ -176,7 +176,7 @@
                 </form>
                 <p class="order-hint">
                     Заявку составляете вы сами: выбираете устройство (или добавляете новое) и описываете неисправность.
-                    После этого администратор посмотрит заявку, установит цену — и вы сможете её оплатить.
+                    После этого администратор закажет нужные детали, установит цену работы — и вы сможете оплатить заказ.
                 </p>
             </div>
 
@@ -185,6 +185,9 @@
             {
                 @foreach (var order in orders)
                 {
+                    var orderParts = order.OrderDetails?.ToList() ?? new List<MobileServiceSite.Models.OrderDetail>();
+                    var orderPartsTotal = orderParts.Sum(p => p.TotalCost);
+
                     <div class="order-card">
                         <div class="order-head">
                             <h4>Заявка №@order.Id</h4>
@@ -197,11 +200,45 @@
                             <strong>Цена:</strong>
                             @(order.Price.HasValue ? order.Price + " BYN" : "не установлена")
                         </p>
+
+                        @if (orderParts.Any())
+                        {
+                            <div class="client-order-parts">
+                                <p><strong>🔩 Заказанные детали:</strong></p>
+                                <ul>
+                                    @foreach (var part in orderParts)
+                                    {
+                                        <li>
+                                            @part.TypeOfDetail (@part.ProducerDet) — @part.Quantity шт. ×
+                                            @part.CostOfDetail BYN = <strong>@part.TotalCost BYN</strong>
+                                        </li>
+                                    }
+                                </ul>
+                                <p>Стоимость деталей: <strong>@orderPartsTotal BYN</strong></p>
+                            </div>
+                        }
+
+                        @if (order.Price.HasValue)
+                        {
+                            <div class="price-breakdown">
+                                <span>🔩 Детали: <strong>@orderPartsTotal BYN</strong></span>
+                                <span>🛠 Работа: <strong>@order.WorkPriceValue BYN</strong></span>
+                                <span class="price-total">💰 Итого: <strong>@order.Price BYN</strong></span>
+                            </div>
+                        }
+
                         <p class="order-date">Создана: @order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
 
                         @if (order.Status == MobileServiceSite.Models.OrderStatus.Created)
                         {
-                            <span class="order-note note-wait">⏳ Ожидает установки цены администратором</span>
+                            @if (orderParts.Any())
+                            {
+                                <span class="order-note note-work">🔩 Детали заказаны — администратор устанавливает цену работы</span>
+                            }
+                            else
+                            {
+                                <span class="order-note note-wait">⏳ Администратор подбирает и заказывает детали для ремонта</span>
+                            }
                         }
                         else if (order.Status == MobileServiceSite.Models.OrderStatus.AwaitingPayment)
                         {

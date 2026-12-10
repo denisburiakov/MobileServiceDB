@@ -9,7 +9,8 @@
     <form method="post" action="/Admin/RegisterDetail" class="client-form">
         <div class="form-group">
             <label for="DeviceId"><b>ID устройства</b></label>
-            <input type="number" placeholder="Введите..." name="device_id" required />
+            <input type="number" placeholder="Введите..." name="device_id" required
+                   value="@ViewBag.DeviceId" />
             <small>Найти ID устройства можно в таблице устройств</small>
         </div>
 

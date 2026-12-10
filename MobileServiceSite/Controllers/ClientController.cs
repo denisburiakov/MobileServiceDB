@@ -104,6 +104,7 @@ namespace MobileServiceSite.Controllers
             var orders = await _context.Orders
                 .Where(o => o.ClientId == id)
                 .Include(o => o.Device)
+                .Include(o => o.OrderDetails)
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
 
@@ -155,7 +156,7 @@ namespace MobileServiceSite.Controllers
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Заказ создан. Админ установит цену — после этого вы сможете его оплатить.";
+            TempData["SuccessMessage"] = "Заказ создан. Админ закажет детали и установит цену — после этого вы сможете его оплатить.";
             return RedirectToAction("Account", new { id = client_id });
         }
 
@@ -286,7 +287,7 @@ namespace MobileServiceSite.Controllers
             await _context.SaveChangesAsync();
 
             TempData["SuccessMessage"] =
-                $"Заявка №{order.Id} создана. Администратор посмотрит её и установит цену — после этого вы сможете оплатить.";
+                $"Заявка №{order.Id} создана. Администратор закажет детали, установит цену — после этого вы сможете оплатить.";
             return RedirectToAction("Account", new { id = client_id });
         }
 
@@ -298,6 +299,7 @@ namespace MobileServiceSite.Controllers
             var order = await _context.Orders
                 .Include(o => o.Client)
                 .Include(o => o.Device)
+                .Include(o => o.OrderDetails)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (order == null)

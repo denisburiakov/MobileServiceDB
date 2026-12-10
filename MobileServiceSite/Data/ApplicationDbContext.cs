@@ -28,6 +28,8 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<Order> Orders { get; set; }
 
+    public virtual DbSet<OrderDetail> OrderDetails { get; set; }
+
     public virtual DbSet<Service> Services { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -171,6 +173,7 @@ public partial class ApplicationDbContext : DbContext
                 .HasMaxLength(500)
                 .HasColumnName("description");
             entity.Property(e => e.Price).HasColumnName("price");
+            entity.Property(e => e.WorkPrice).HasColumnName("work_price");
             entity.Property(e => e.Status)
                 .HasMaxLength(30)
                 .HasColumnName("status");
@@ -192,6 +195,43 @@ public partial class ApplicationDbContext : DbContext
             entity.HasOne(d => d.Device).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.DeviceId)
                 .HasConstraintName("orders_device_id_fkey");
+
+            entity.HasMany(d => d.OrderDetails).WithOne(p => p.Order)
+                .HasForeignKey(d => d.OrderId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("order_details_order_id_fkey");
+        });
+
+        modelBuilder.Entity<OrderDetail>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("order_details_pkey");
+
+            entity.ToTable("order_details");
+
+            entity.HasIndex(e => e.OrderId, "idx_order_details_order_id");
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedNever()
+                .HasColumnName("id");
+            entity.Property(e => e.OrderId).HasColumnName("order_id");
+            entity.Property(e => e.DetailId).HasColumnName("detail_id");
+            entity.Property(e => e.TypeOfDetail)
+                .HasMaxLength(50)
+                .HasColumnName("type_of_detail");
+            entity.Property(e => e.ProducerDet)
+                .HasMaxLength(50)
+                .HasColumnName("producer_det");
+            entity.Property(e => e.Quantity).HasColumnName("quantity");
+            entity.Property(e => e.CostOfDetail).HasColumnName("cost_of_detail");
+            entity.Property(e => e.OrderedAt)
+                .HasColumnName("ordered_at")
+                .HasColumnType("timestamp without time zone")
+                .HasDefaultValueSql("now()");
+
+            entity.HasOne(d => d.Detail).WithMany(p => p.OrderDetails)
+                .HasForeignKey(d => d.DetailId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("order_details_detail_id_fkey");
         });
 
         modelBuilder.Entity<Service>(entity =>

@@ -128,7 +128,7 @@ namespace MobileServiceSite.Controllers
         // GET методы для регистрации
         [HttpGet]
         [Route("Register")]
-        public IActionResult Register(string registerName)
+        public IActionResult Register(string registerName, int? device_id)
         {
             switch (registerName.ToLower())
             {
@@ -137,6 +137,7 @@ namespace MobileServiceSite.Controllers
                 case "devices":
                     return View("RegisterDevice");
                 case "details":
+                    ViewBag.DeviceId = device_id;
                     return View("RegisterDetail");
                 case "services":
                     return View("RegisterService");
@@ -333,7 +334,16 @@ namespace MobileServiceSite.Controllers
             var orders = await _context.Orders
                 .Include(o => o.Client)
                 .Include(o => o.Device)
+                .Include(o => o.OrderDetails)
                 .OrderByDescending(o => o.CreatedAt)
+                .ToListAsync();
+
+            // Каталог деталей для устройств, по которым есть заявки.
+            // Админ может заказать для ремонта только деталь своего устройства.
+            var deviceIds = orders.Select(o => o.DeviceId).Distinct().ToList();
+            ViewBag.AvailableDetails = await _context.Details
+                .Where(d => deviceIds.Contains(d.DeviceId))
+                .OrderBy(d => d.TypeOfDetail)
                 .ToListAsync();
 
             // Уведомления об оплате: заказ оплачен, но работа ещё не начата
@@ -348,12 +358,112 @@ namespace MobileServiceSite.Controllers
             return View(orders);
         }
 
-        // Админ устанавливает цену по заказу
+        /// <summary>
+        /// Админ заказывает деталь для ремонта. Стоимость фиксируется на момент заказа.
+        /// Пока детали не заказаны, установить цену заказа нельзя.
+        /// </summary>
         [HttpPost]
-        [Route("Admin/SetOrderPrice")]
-        public async Task<IActionResult> SetOrderPrice(int order_id, int price)
+        [Route("Admin/AddOrderDetail")]
+        public async Task<IActionResult> AddOrderDetail(int order_id, int detail_id, int quantity, int cost)
         {
             var order = await _context.Orders
+                .Include(o => o.OrderDetails)
+                .FirstOrDefaultAsync(o => o.Id == order_id);
+
+            if (order == null)
+            {
+                return NotFound();
+            }
+
+            if (order.Status != OrderStatus.Created || order.Price != null)
+            {
+                TempData["ErrorMessage"] =
+                    $"К заявке №{order.Id} нельзя добавлять детали: цена уже установлена";
+                return RedirectToAction("Orders");
+            }
+
+            var detail = await _context.Details
+                .FirstOrDefaultAsync(d => d.Id == detail_id && d.DeviceId == order.DeviceId);
+
+            if (detail == null)
+            {
+                TempData["ErrorMessage"] =
+                    "Деталь не найдена среди деталей этого устройства. Сначала добавьте её в каталог деталей.";
+                return RedirectToAction("Orders");
+            }
+
+            if (quantity < 1 || quantity > 99)
+            {
+                TempData["ErrorMessage"] = "Количество деталей должно быть от 1 до 99";
+                return RedirectToAction("Orders");
+            }
+
+            if (cost <= 0)
+            {
+                TempData["ErrorMessage"] = "Стоимость детали должна быть больше нуля";
+                return RedirectToAction("Orders");
+            }
+
+            var lastId = _context.OrderDetails.Any() ? _context.OrderDetails.Max(d => d.Id) : 0;
+            var orderDetail = new OrderDetail
+            {
+                Id = lastId + 1,
+                OrderId = order.Id,
+                DetailId = detail.Id,
+                TypeOfDetail = detail.TypeOfDetail,
+                ProducerDet = detail.ProducerDet,
+                Quantity = quantity,
+                CostOfDetail = cost,
+                OrderedAt = DateTime.Now
+            };
+
+            _context.OrderDetails.Add(orderDetail);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] =
+                $"Для заявки №{order.Id} заказана деталь «{detail.TypeOfDetail}»: {quantity} шт. × {cost} BYN";
+            return RedirectToAction("Orders");
+        }
+
+        /// <summary>Убрать ошибочно заказанную деталь, пока цена ещё не установлена</summary>
+        [HttpPost]
+        [Route("Admin/RemoveOrderDetail")]
+        public async Task<IActionResult> RemoveOrderDetail(int id)
+        {
+            var orderDetail = await _context.OrderDetails
+                .Include(d => d.Order)
+                .FirstOrDefaultAsync(d => d.Id == id);
+
+            if (orderDetail == null)
+            {
+                return NotFound();
+            }
+
+            if (orderDetail.Order.Status != OrderStatus.Created || orderDetail.Order.Price != null)
+            {
+                TempData["ErrorMessage"] =
+                    $"Из заявки №{orderDetail.OrderId} нельзя убрать деталь: цена уже установлена";
+                return RedirectToAction("Orders");
+            }
+
+            _context.OrderDetails.Remove(orderDetail);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] =
+                $"Деталь «{orderDetail.TypeOfDetail}» убрана из заявки №{orderDetail.OrderId}";
+            return RedirectToAction("Orders");
+        }
+
+        /// <summary>
+        /// Админ устанавливает цену после того, как детали заказаны.
+        /// Итоговая цена = сумма заказанных деталей + работа админа.
+        /// </summary>
+        [HttpPost]
+        [Route("Admin/SetOrderPrice")]
+        public async Task<IActionResult> SetOrderPrice(int order_id, int work_price)
+        {
+            var order = await _context.Orders
+                .Include(o => o.OrderDetails)
                 .FirstOrDefaultAsync(o => o.Id == order_id);
 
             if (order == null)
@@ -367,19 +477,37 @@ namespace MobileServiceSite.Controllers
                 return RedirectToAction("Orders");
             }
 
-            if (price <= 0)
+            if (order.OrderDetails == null || !order.OrderDetails.Any())
             {
-                TempData["ErrorMessage"] = "Цена должна быть больше нуля";
+                TempData["ErrorMessage"] =
+                    $"По заявке №{order.Id} сначала нужно заказать хотя бы одну деталь";
                 return RedirectToAction("Orders");
             }
 
-            order.Price = price;
+            if (work_price < 0)
+            {
+                TempData["ErrorMessage"] = "Стоимость работы не может быть отрицательной";
+                return RedirectToAction("Orders");
+            }
+
+            var partsTotal = order.OrderDetails.Sum(d => d.TotalCost);
+            var total = partsTotal + work_price;
+
+            if (total <= 0)
+            {
+                TempData["ErrorMessage"] = "Итоговая цена заказа должна быть больше нуля";
+                return RedirectToAction("Orders");
+            }
+
+            order.WorkPrice = work_price;
+            order.Price = total;
             order.Status = OrderStatus.AwaitingPayment;
             order.PriceSetAt = DateTime.Now;
             await _context.SaveChangesAsync();
 
             TempData["SuccessMessage"] =
-                $"Заявка №{order.Id}: цена {price} BYN установлена. Клиент получил возможность оплатить заказ.";
+                $"Заявка №{order.Id}: детали {partsTotal} BYN + работа {work_price} BYN = {total} BYN. " +
+                "Клиент получил возможность оплатить заказ.";
             return RedirectToAction("Orders");
         }
 
@@ -449,6 +577,7 @@ namespace MobileServiceSite.Controllers
             var order = await _context.Orders
                 .Include(o => o.Client)
                 .Include(o => o.Device)
+                .Include(o => o.OrderDetails)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (order == null)

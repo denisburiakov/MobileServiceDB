@@ -15,103 +15,106 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = MobileServiceSite
 build_property.RootNamespace = MobileServiceSite
-build_property.ProjectDir = /Users/dexpry/MobileServiceDB/MobileServiceSite/
+build_property.ProjectDir = /Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /Users/dexpry/MobileServiceDB/MobileServiceSite
+build_property.MSBuildProjectDirectory = /Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/ClientInfo.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/ClientInfo.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQ2xpZW50SW5mby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/EditDevice.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/EditDevice.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdERldmljZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/EditOrder.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/EditOrder.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdE9yZGVyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/Index.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/Orders.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vT3JkZXJzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterCategory.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterCategory.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVnaXN0ZXJDYXRlZ29yeS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterClient.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterClient.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVnaXN0ZXJDbGllbnQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterDetail.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterDetail.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVnaXN0ZXJEZXRhaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterDevice.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterDevice.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVnaXN0ZXJEZXZpY2UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterService.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/RegisterService.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVnaXN0ZXJTZXJ2aWNlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Admin/ShowTable.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Admin/ShowTable.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vU2hvd1RhYmxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/AdminPassword/Index.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/AdminPassword/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW5QYXNzd29yZC9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Client/Account.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Client/Account.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50L0FjY291bnQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Client/Index.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Client/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50L0luZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Client/Pay.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Client/Pay.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50L1BheS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Home/Index.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Shared/Error.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Success/Index.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Success/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3VjY2Vzcy9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/_ViewImports.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/_ViewStart.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dexpry/MobileServiceDB/MobileServiceSite/Views/Shared/_Layout.cshtml]
+[/Users/dexpry/Desktop/study/3 курс/ТП/MobileServiceDB/MobileServiceSite/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-f7uvhp4l1i

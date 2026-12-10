@@ -21,6 +21,58 @@
             <strong>Цена:</strong>
             @(Model.Price.HasValue ? Model.Price + " BYN" : "не установлена")
         </p>
+
+        @if (Model.Price.HasValue)
+        {
+            <div class="price-breakdown">
+                <span>🔩 Детали: <strong>@Model.PartsTotal BYN</strong></span>
+                <span>🛠 Работа: <strong>@Model.WorkPriceValue BYN</strong></span>
+                <span class="price-total">💰 Итого: <strong>@Model.Price BYN</strong></span>
+            </div>
+        }
+
+        @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+        {
+            <div class="order-parts">
+                <h5>🔩 Заказанные детали</h5>
+                <table class="parts-table">
+                    <thead>
+                        <tr>
+                            <th>Деталь</th>
+                            <th>Кол-во</th>
+                            <th>Цена за шт.</th>
+                            <th>Стоимость</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var part in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@part.TypeOfDetail</strong>
+                                    <span class="part-producer">@part.ProducerDet</span>
+                                </td>
+                                <td>@part.Quantity шт.</td>
+                                <td>@part.CostOfDetail BYN</td>
+                                <td><strong>@part.TotalCost BYN</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Итого за детали</td>
+                            <td><strong>@Model.PartsTotal BYN</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <p class="order-hint">Детали и цены меняются на странице «Заявки и заказы», пока цена не установлена.</p>
+        }
+        else if (!Model.Price.HasValue)
+        {
+            <p class="order-note note-wait">Детали для ремонта ещё не заказаны — цену установить нельзя.</p>
+        }
+
         <p class="order-hint">Заявку заполнял клиент — здесь можно исправить данные устройства и описание работы.</p>
     </div>
 

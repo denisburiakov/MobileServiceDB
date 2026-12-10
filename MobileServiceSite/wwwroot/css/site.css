@@ -1042,3 +1042,160 @@ h1 {
     align-items: center;
     flex-wrap: wrap;
 }
+
+/* ===== Детали заказа и расчёт цены ===== */
+.orders-flow-hint {
+    background: #e7f1ff;
+    border-left: 4px solid #007bff;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+}
+
+.order-parts {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+}
+
+    .order-parts h5 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: #495057;
+    }
+
+.parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    margin-bottom: 6px;
+}
+
+    .parts-table th {
+        text-align: left;
+        padding: 7px 8px;
+        background: #eef2f6;
+        color: #495057;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .parts-table td {
+        padding: 7px 8px;
+        border-bottom: 1px solid #eef2f6;
+        color: #333;
+        vertical-align: middle;
+    }
+
+    .parts-table tfoot td {
+        border-bottom: none;
+        background: #f8f9fa;
+        font-weight: 600;
+    }
+
+.part-producer {
+    display: block;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.part-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+    .part-form select,
+    .part-form input[type="number"] {
+        padding: 8px 10px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 14px;
+        background: #fff;
+    }
+
+    .part-form select {
+        min-width: 260px;
+        flex: 1;
+    }
+
+    .part-form input[name="quantity"] {
+        width: 90px;
+    }
+
+    .part-form input[name="cost"] {
+        width: 150px;
+    }
+
+.btn-remove {
+    background: #dc3545;
+    color: #fff;
+    padding: 4px 9px;
+}
+
+    .btn-remove:hover {
+        background: #bd2130;
+    }
+
+.price-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    margin: 8px 0;
+    padding: 9px 12px;
+    background: #e7f1ff;
+    border: 1px solid #b8daff;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #004085;
+}
+
+    .price-breakdown .price-total {
+        margin-left: auto;
+    }
+
+.price-calc {
+    color: #495057;
+    font-size: 14px;
+}
+
+.client-order-parts {
+    background: #f8f9fa;
+    border: 1px dashed #ced4da;
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+    .client-order-parts ul {
+        margin: 6px 0 6px 20px;
+        padding: 0;
+    }
+
+    .client-order-parts li {
+        margin: 3px 0;
+        color: #333;
+    }
+
+    .client-order-parts p {
+        margin: 4px 0;
+    }
+
+.pay-parts {
+    margin-bottom: 16px;
+}
+
+    .pay-parts h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: #333;
+    }
